@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Blinkit Clone - Cart</title>
+    <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="logo">Blinkit</div>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="shop.html">Shop</a></li>
+                    <li><a href="offers.html">Offers</a></li>
+                    <li><a href="cart.html" id="cart-link">Cart (<span id="cart-count">0</span>)</a></li>
+                    <li id="auth-nav"></li> <!-- Dynamic: Login/Logout injected by login.js -->
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="products container">
+        <h2>Your Cart</h2>
+        <div id="cart-items"></div> <!-- Cart items rendered here by cart.js -->
+
+        <!-- Applied Offers Summary -->
+        <div id="applied-offers" style="display: none;"></div>
+
+        <!-- Delivery Address Section (shown only if cart not empty) -->
+        <div class="delivery-address" id="address-section" style="display: none;">
+            <h3>Delivery Address <span style="color: red;">*</span> (Required)</h3>
+            <p>Enter your delivery details for fast order processing.</p>
+            <form id="address-form">
+                <div class="form-group">
+                    <label for="full-name">Full Name:</label>
+                    <input type="text" id="full-name" required placeholder="John Doe" />
+                </div>
+                <div class="form-group">
+                    <label for="phone">Phone Number:</label>
+                    <input type="tel" id="phone" required placeholder="9876543210" />
+                </div>
+                <div class="form-group">
+                    <label for="address">Address:</label>
+                    <textarea id="address" rows="2" required placeholder="House No., Street, Landmark"></textarea>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="city">City:</label>
+                        <input type="text" id="city" required placeholder="Mumbai" />
+                    </div>
+                    <div class="form-group">
+                        <label for="state">State:</label>
+                        <input type="text" id="state" required placeholder="Maharashtra" />
+                    </div>
+                    <div class="form-group">
+                        <label for="pincode">Pincode:</label>
+                        <input type="text" id="pincode" required placeholder="400001" maxlength="6" />
+                    </div>
+                </div>
+                <div id="address-error" class="error-message" style="display: none;"></div>
+            </form>
+        </div>
+
+        <!-- Payment Options (shown only if cart not empty) -->
+        <div class="payment-options" id="payment-section" style="display: none; margin-top: 2rem; padding: 1rem; background: #f9f9f9; border-radius: 8px;">
+            <h3>Select Payment Method <span style="color: red;">*</span> (Required)</h3>
+            <label style="display: block; margin: 0.5rem 0; cursor: pointer;">
+                <input type="radio" name="payment" value="cod" checked style="margin-right: 0.5rem;" onchange="togglePaymentSubOptions()"> Cash on Delivery
+            </label>
+            <label style="display: block; margin: 0.5rem 0; cursor: pointer;">
+                <input type="radio" name="payment" value="online" style="margin-right: 0.5rem;" onchange="togglePaymentSubOptions()"> Online Payment
+            </label>
+
+            <!-- Sub-Options for Online Payment (hidden by default) -->
+            <div id="payment-sub-options" class="payment-sub-options" style="display: none;">
+                <h4>Choose Online Method:</h4>
+                <label style="display: block; margin: 0.5rem 0; cursor: pointer;">
+                    <input type="radio" name="online-method" value="gpay" style="margin-right: 0.5rem;"> GPay (UPI - App/Web)
+                </label>
+                <label style="display: block; margin: 0.5rem 0; cursor: pointer;">
+                    <input type="radio" name="online-method" value="paytm" style="margin-right: 0.5rem;"> Paytm (UPI/Wallet - App/Web)
+                </label>
+                <label style="display: block; margin: 0.5rem 0; cursor: pointer;">
+                    <input type="radio" name="online-method" value="credit" style="margin-right: 0.5rem;"> Credit Card (Visa/Mastercard)
+                </label>
+                <label style="display: block; margin: 0.5rem 0; cursor: pointer;">
+                    <input type="radio" name="online-method" value="debit" style="margin-right: 0.5rem;"> Debit Card (RuPay/Visa)
+                </label>
+                <label style="display: block; margin: 0.5rem 0; cursor: pointer;">
+                    <input type="radio" name="online-method" value="netbanking" style="margin-right: 0.5rem;"> Net Banking (HDFC/ICICI/SBI etc.)
+                </label>
+                <div id="payment-error" class="error-message" style="display: none;"></div>
+            </div>
+        </div>
+
+        <!-- Totals (shown only if cart not empty) -->
+        <div id="cart-subtotal" style="text-align: right; font-size: 1.2rem; margin-top: 1rem; display: none;"></div>
+        <div id="cart-discount" style="text-align: right; font-size: 1.2rem; margin-top: 0.5rem; color: green; display: none;"></div>
+        <div id="cart-total" style="text-align: right; font-size: 1.4rem; margin-top: 0.5rem; font-weight: bold; display: none;"></div>
+
+        <!-- Place Order Button (shown only if cart not empty) -->
+        <button id="place-order" onclick="placeOrder()" style="background-color: #00b14f; color: white; padding: 1rem 2rem; border: none; border-radius: 5px; cursor: pointer; display: none; margin: 1rem auto 0; font-size: 1.1rem; font-weight: bold;">Place Order</button>
+    </section>
+
+    <script src="product.js"></script> <!-- For global products data -->
+    <script src="cart.js"></script> <!-- For cart logic -->
+    <script src="login.js"></script> <!-- For auth -->
+
+    <script>
+        // Initialize on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            updateHeader(); // From login.js
+            updateCartCount(); // From cart.js
+            renderCart(); // From cart.js (renders items, offers, totals)
+
+            // Pre-fill address from localStorage if available
+            const savedAddress = JSON.parse(localStorage.getItem('userAddress') || '{}');
+            if (savedAddress.fullName) document.getElementById('full-name').value = savedAddress.fullName;
+            if (savedAddress.phone) document.getElementById('phone').value = savedAddress.phone;
+            if (savedAddress.address) document.getElementById('address').value = savedAddress.address;
+            if (savedAddress.city) document.getElementById('city').value = savedAddress.city;
+            if (savedAddress.state) document.getElementById('state').value = savedAddress.state;
+            if (savedAddress.pincode) document.getElementById('pincode').value = savedAddress.pincode;
+
+            // Show/hide sections based on cart state
+            setTimeout(() => {
+                const hasItems = Object.keys(cart).length > 0;
+                const elementsToShow = ['address-section', 'payment-section', 'place-order', 'cart-subtotal', 'cart-discount', 'cart-total', 'applied-offers'];
+                elementsToShow.forEach(id => {
+                    const el = document.getElementById(id);
+                    if (el) el.style.display = hasItems ? 'block' : 'none';
+                });
+            }, 100);
+        });
+
+        // Toggle sub-options for online payment
+        function togglePaymentSubOptions() {
+            const onlineRadio = document.querySelector('input[name="payment"][value="online"]');
+            const subOptions = document.getElementById('payment-sub-options');
+            if (subOptions && onlineRadio.checked) {
+                subOptions.style.display = 'block';
+            } else {
+                subOptions.style.display = 'none';
+            }
+        }
+    </script>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Blinkit Clone. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>

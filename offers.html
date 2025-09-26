@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Blinkit Clone - Offers</title>
+    <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="logo">Blinkit</div>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="shop.html">Shop</a></li>
+                    <li><a href="offers.html">Offers</a></li>
+                    <li><a href="cart.html">Cart (<span id="cart-count">0</span>)</a></li>
+                    <li id="auth-nav"></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="offers-section container">
+        <h1>Exclusive Offers & Deals</h1>
+        <p>Grab amazing discounts on your favorite products! Limited time only.</p>
+
+        <!-- Vegetables Offers -->
+        <div class="category-offers">
+            <h2>Vegetables - Up to 20% Off</h2>
+            <p class="offer-subtitle">Fresh veggies at unbeatable prices!</p>
+            <div class="product-grid">
+                <div class="product-card" data-category="vegetables">
+                    <img src="images/vegetables-tomato.jpg" alt="Tomato" />
+                    <h3>Tomato (1kg)</h3>
+                    <p>₹50 <span class="original-price">₹60</span> - 17% Off</p>
+                    <button onclick="addToCart('Tomato (1kg)', 50, 'vegetables')">Add to Cart</button>
+                    <div class="offer-badge">Limited Stock</div>
+                </div>
+                <div class="product-card" data-category="vegetables">
+                    <img src="images/vegetables-potato.jpg" alt="Potato" />
+                    <h3>Potato (1kg)</h3>
+                    <p>₹30 <span class="original-price">₹40</span> - 25% Off</p>
+                    <button onclick="addToCart('Potato (1kg)', 30, 'vegetables')">Add to Cart</button>
+                    <div class="offer-badge">Fresh Pick</div>
+                </div>
+                <div class="product-card" data-category="vegetables">
+                    <img src="images/vegetables-corn.jpg" alt="Sweet Corn" />
+                    <h3>Sweet Corn (500g)</h3>
+                    <p>₹45 <span class="original-price">₹55</span> - 18% Off</p>
+                    <button onclick="addToCart('Sweet Corn (500g)', 45, 'vegetables')">Add to Cart</button>
+                    <div class="offer-badge">Buy 2 Get 10% Extra Off</div>
+                </div>
+                <div class="product-card" data-category="vegetables">
+                    <img src="images/vegetables-pumpkin.jpg" alt="Pumpkin" />
+                    <h3>Pumpkin (1kg)</h3>
+                    <p>₹25 <span class="original-price">₹35</span> - 29% Off</p>
+                    <button onclick="addToCart('Pumpkin (1kg)', 25, 'vegetables')">Add to Cart</button>
+                    <div class="offer-badge">Today's Deal</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sweets Offers -->
+        <div class="category-offers">
+            <h2>Sweets - Buy 2 Get 1 Free</h2>
+            <p class="offer-subtitle">Indulge in sweetness with this combo offer!</p>
+            <div class="product-grid">
+                <div class="product-card" data-category="sweets">
+                    <img src="images/sweets-peda.jpg" alt="Peda" />
+                    <h3>Peda (250g)</h3>
+                    <p>₹150 <span class="original-price">₹200</span> - Buy 2 Get 1 Free</p>
+                    <button onclick="addToCart('Peda (250g)', 150, 'sweets')">Add to Cart</button>
+                    <div class="offer-badge">Festive Special</div>
+                </div>
+                <div class="product-card" data-category="sweets">
+                    <img src="images/sweets-kajukatli.jpg" alt="Kaju Katli" />
+                    <h3>Kaju Katli (250g)</h3>
+                    <p>₹250 <span class="original-price">₹300</span> - Buy 2 Get 1 Free</p>
+                    <button onclick="addToCart('Kaju Katli (250g)', 250, 'sweets')">Add to Cart</button>
+                    <div class="offer-badge">Premium Quality</div>
+                </div>
+                <div class="product-card" data-category="sweets">
+                    <img src="images/sweets-rabri.jpg" alt="Rabri" />
+                    <h3>Rabri (500ml)</h3>
+                    <p>₹120 <span class="original-price">₹150</span> - Buy 2 Get 1 Free</p>
+                    <button onclick="addToCart('Rabri (500ml)', 120, 'sweets')">Add to Cart</button>
+                    <div class="offer-badge">Creamy Delight</div>
+                </div>
+                <div class="product-card" data-category="sweets">
+                    <img src="images/sweets-shrikhand.jpg" alt="Shikhand" />
+                    <h3>Shikhand (500g)</h3>
+                    <p>₹120 <span class="original-price">₹220</span> - Buy 2 Get 1 Free</p>
+                    <button onclick="addToCart('Shikhand (500g)', 180, 'sweets')">Add to Cart</button>
+                    <div class="offer-badge">Summer Special</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Cold Drinks Offers -->
+        <div class="category-offers">
+            <h2>Cold Drinks - 15% Off on Packs</h2>
+            <p class="offer-subtitle">Quench your thirst with refreshing deals!</p>
+            <div class="product-grid">
+                <div class="product-card" data-category="drinks">
+                    <img src="images/drinks-coca-cola.jpg" alt="Coca Cola" />
+                    <h3>Coca Cola (2L)</h3>
+                    <p>₹80 <span class="original-price">₹95</span> - 15% Off</p>
+                    <button onclick="addToCart('Coca Cola (2L)', 80, 'drinks')">Add to Cart</button>
+                    <div class="offer-badge">Pack of 2: Extra 10% Off</div>
+                </div>
+                <div class="product-card" data-category="drinks">
+                    <img src="images/drinks-frooti.jpg" alt="Frooti" />
+                    <h3>Frooti (1L)</h3>
+                    <p>₹32<span class="original-price">₹40</span> - 20% Off</p>
+                    <button onclick="addToCart('Frooti (1L)', 40, 'drinks')">Add to Cart</button>
+                    <div class="offer-badge">Mango Magic</div>
+                </div>
+                <div class="product-card" data-category="drinks">
+                    <img src="images/drinks-lassi.jpg" alt="Lassi" />
+                    <h3>Lassi (500ml)</h3>
+                    <p>₹35 <span class="original-price">₹45</span> - 22% Off</p>
+                    <button onclick="addToCart('Lassi (500ml)', 35, 'drinks')">Add to Cart</button>
+                    <div class="offer-badge">Traditional Taste</div>
+                </div>
+                <div class="product-card" data-category="drinks">
+                    <img src="images/drinks-orange-juice.jpg" alt="Orange Juice" />
+                    <h3>Orange Juice (1L)</h3>
+                    <p>₹60 <span class="original-price">₹75</span> - 20% Off</p>
+                    <button onclick="addToCart('Orange Juice (1L)', 60, 'drinks')">Add to Cart</button>
+                    <div class="offer-badge">Freshly Squeezed</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bakery & Biscuits Offers -->
+        <div class="category-offers">
+            <h2>Bakery & Biscuits - Flat 25% Off</h2>
+            <p class="offer-subtitle">Bake your day better with these treats!</p>
+            <div class="product-grid">
+                <div class="product-card" data-category="bakery">
+                    <img src="images/bakery-fruitcake.jpg" alt="Fruit Cake" />
+                    <h3>Fruit Cake (500g)</h3>
+                    <p>₹200 <span class="original-price">₹250</span> - 20% Off</p>
+                    <button onclick="addToCart('Fruit Cake (500g)', 200, 'bakery')">Add to Cart</button>
+                    <div class="offer-badge">Bestseller</div>
+                </div>
+                <div class="product-card" data-category="bakery">
+                    <img src="images/bakery-donut.jpg" alt="Donut" />
+                    <h3>Donut (Pack of 6)</h3>
+                    <p>₹120 <span class="original-price">₹160</span> - 25% Off</p>
+                    <button onclick="addToCart('Donut (Pack of 6)', 120, 'bakery')">Add to Cart</button>
+                    <div class="offer-badge">Glazed Goodness</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sauces & Spreads Offers -->
+        <div class="category-offers">
+            <h2>Sauces & Spreads - Combo Deals</h2>
+            <p class="offer-subtitle">Spice up your meals with savings!</p>
+            <div class="product-grid">
+                <div class="product-card" data-category="sauces">
+                    <img src="images/sauces-soy-sauce.jpg" alt="Soy Sauce" />
+                    <h3>Soy Sauce (500ml)</h3>
+                    <p>₹90 <span class="original-price">₹110</span> - 18% Off</p>
+                    <button onclick="addToCart('Soy Sauce (500ml)', 90, 'sauces')">Add to Cart</button>
+                    <div class="offer-badge">Asian Fusion</div>
+                </div>
+                <div class="product-card" data-category="sauces">
+                    <img src="images/sauces-green-chilli-sauce.jpg" alt="Green Chili Sauce" />
+                    <h3>Green Chili Sauce (300g)</h3>
+                    <p>₹70 <span class="original-price">₹90</span> - 22% Off</p>
+                    <button onclick="addToCart('Green Chili Sauce (300g)', 70, 'sauces')">Add to Cart</button>
+                    <div class="offer-badge">Spicy Kick</div>
+                </div>
+                <div class="product-card" data-category="sauces">
+                    <img src="images/sauces-tomato-ketchup.jpg" alt="Tomato Ketchup" />
+                    <h3>Tomato Ketchup (1kg)</h3>
+                    <p>₹100 <span class="original-price">₹130</span> - 23% Off</p>
+                    <button onclick="addToCart('Tomato Ketchup (1kg)', 100, 'sauces')">Add to Cart</button>
+                    <div class="offer-badge">Family Pack</div>
+                </div>
+                <div class="product-card" data-category="sauces">
+                    <img src="images/sauces-hot-sauce.jpg" alt="Hot Sauce" />
+                    <h3>Hot Sauce (250ml)</h3>
+                    <p>₹80 <span class="original-price">₹100</span> - 20% Off</p>
+                    <button onclick="addToCart('Hot Sauce (250ml)', 80, 'sauces')">Add to Cart</button>
+                    <div class="offer-badge">Fiery Hot</div>
+                </div>
+                <div class="product-card" data-category="sauces">
+                    <img src="images/sauces-hummus.jpg" alt="Hummus" />
+                    <h3>Hummus (200g)</h3>
+                    <p>₹110 <span class="original-price">₹140</span> - 21% Off</p>
+                    <button onclick="addToCart('Hummus (200g)', 110, 'sauces')">Add to Cart</button>
+                    <div class="offer-badge">Healthy Dip</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Applied Offers Summary (This can be shown dynamically if user is logged in and has items) -->
+        <div id="applied-offers" style="display: none;">
+            <h3>Applied Offers Summary</h3>
+            <ul>
+                <!-- Dynamically populated via JS, e.g., when adding to cart -->
+                <li class="no-offers">No offers applied yet. Add items to see savings!</li>
+            </ul>
+        </div>
+    </section>
+
+    <script src="cart.js"></script>
+    <script src="login.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            updateHeader();
+            updateCartCount(); // From cart.js
+
+            // Example: Simulate applied offers if cart has items (integrate with cart.js)
+            const cartItems = getCart(); // Assume function from cart.js
+            if (cartItems.length > 0) {
+                const appliedOffersEl = document.getElementById('applied-offers');
+                const ul = appliedOffersEl.querySelector('ul');
+                ul.innerHTML = ''; // Clear no-offers message
+
+                // Sample applied offers based on categories (customize as needed)
+                const categoryOffers = {
+                    vegetables: '20% Off on Vegetables - Saved ₹10',
+                    sweets: 'Buy 2 Get 1 Free on Sweets - Saved ₹50',
+                    'cold-drinks': '15% Off on Cold Drinks Pack - Saved ₹15',
+                    'bakery-biscuits': '25% Off on Bakery Items - Saved ₹30',
+                    'sauces-spreads': 'Combo Deal on Sauces - Saved ₹20'
+                };
+
+                cartItems.forEach(item => {
+                    const category = item.category || 'general';
+                    if (categoryOffers[category]) {
+                        const li = document.createElement('li');
+                        li.innerHTML = `<span>${item.name}</span><span class="savings">${categoryOffers[category]}</span>`;
+                        ul.appendChild(li);
+                    }
+                });
+
+                appliedOffersEl.style.display = 'block';
+            }
+        });
+
+        // Function to add to cart (integrate with cart.js)
+        function addToCart(name, price, category) {
+            // Assume addToCart function from cart.js
+            if (typeof window.addToCart === 'function') {
+                window.addToCart(name, price, 1, category); // quantity 1
+                updateCartCount();
+                alert(`${name} added to cart with offer!`);
+            } else {
+                console.log('Add to cart functionality from cart.js is required.');
+            }
+        }
+    </script>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Blinkit Clone. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>

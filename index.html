@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Blinkit Clone - Home</title>
+    <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="logo">Blinkit</div>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="shop.html">Shop</a></li>
+                    <li><a href="offers.html">Offers</a></li>
+                    <li><a href="cart.html" id="cart-link">Cart (<span id="cart-count">0</span>)</a></li>
+                    <li id="auth-nav"></li> <!-- Dynamic: Login/Logout will be injected here -->
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <h1>Get your groceries delivered in minutes</h1>
+            <p>Fresh fruits, vegetables, and more at your doorstep</p>
+            <button onclick="window.location.href='shop.html'">Shop Now</button>
+        </div>
+    </section>
+
+    <section class="categories container">
+        <h2>Shop by Category</h2>
+        <div class="category-grid">
+            <div class="category-card" data-category="vegetables" onclick="filterProducts('vegetables')">
+                <img src="images/vegetables.jpg" alt="Vegetables & Fruits" />
+                <h3>Vegetables </h3>
+            </div>
+            <div class="category-card" data-category="sweets" onclick="filterProducts('sweets')">
+                <img src="images/sweets.jpg" alt="Sweet Tooth" />
+                <h3>sweets</h3>
+            </div>
+            <div class="category-card" data-category="bakery" onclick="filterProducts('bakery')">
+                <img src="images/bakery.jpg" alt="Bakery & Biscuit" />
+                <h3>Bakery & Biscuit</h3>
+            </div>
+            <div class="category-card" data-category="sauces" onclick="filterProducts('sauces')">
+                <img src="images/sauces.jpg" alt="Sauces & Spreads" />
+                <h3>Sauces & Spreads</h3>
+            </div>
+            <div class="category-card" data-category="drinks" onclick="filterProducts('drinks')">
+                <img src="images/drinks.jpg" alt="Cold Drink & Juices" />
+                <h3>Cold Drink & Juices</h3>
+            </div>
+        </div>
+    </section>
+
+    <section class="products container">
+        <h2>All Products</h2>
+        <div class="product-grid" id="product-grid"></div>
+        <button onclick="window.location.href='shop.html'">View All in Shop</button>
+    </section>
+
+    <script src="product.js"></script>
+    <script src="cart.js"></script>
+    <script src="login.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+        updateHeader();
+        });
+    </script>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Blinkit Clone. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>
